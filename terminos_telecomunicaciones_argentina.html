@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Términos de telecomunicaciones — Argentina</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f6f2;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.10);
+    --border-strong: rgba(0,0,0,0.18);
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6b67;
+    --text-tertiary: #9e9e99;
+    --info-bg: #e6f1fb;
+    --info-text: #185fa5;
+    --info-border: #b5d4f4;
+    --success-bg: #eaf3de;
+    --success-text: #3b6d11;
+    --warn-bg: #faeeda;
+    --warn-text: #854f0b;
+    --danger-bg: #fcebeb;
+    --danger-text: #a32d2d;
+    --blue-bg: #e6f1fb;
+    --blue-text: #185fa5;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a18;
+      --surface: #242422;
+      --border: rgba(255,255,255,0.10);
+      --border-strong: rgba(255,255,255,0.18);
+      --text-primary: #e8e6de;
+      --text-secondary: #9e9c94;
+      --text-tertiary: #6b6b67;
+      --info-bg: #042c53;
+      --info-text: #85b7eb;
+      --info-border: #0c447c;
+      --success-bg: #173404;
+      --success-text: #c0dd97;
+      --warn-bg: #412402;
+      --warn-text: #fac775;
+      --danger-bg: #501313;
+      --danger-text: #f09595;
+      --blue-bg: #042c53;
+      --blue-text: #85b7eb;
+    }
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  header { margin-bottom: 2rem; }
+  header h1 { font-size: 22px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  header p { font-size: 13px; color: var(--text-secondary); }
+
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .filter-btn {
+    background: transparent;
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 5px 14px;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: all .15s;
+    font-family: inherit;
+  }
+  .filter-btn.active {
+    background: var(--info-bg);
+    color: var(--info-text);
+    border-color: var(--info-border);
+  }
+  .filter-btn:hover:not(.active) { background: var(--border); }
+
+  .table-wrap {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    overflow: hidden;
+  }
+
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 11px;
+    font-weight: 500;
+    text-align: left;
+    padding: 10px 14px;
+    color: var(--text-tertiary);
+    border-bottom: 0.5px solid var(--border);
+    background: var(--bg);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  .term { font-weight: 500; font-size: 14px; }
+  .term-alt { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+
+  .bar-wrap { display: flex; align-items: center; gap: 6px; }
+  .bar { height: 5px; border-radius: 3px; background: var(--border); flex: 1; overflow: hidden; min-width: 60px; }
+  .bar-fill { height: 100%; border-radius: 3px; }
+  .bar-label { font-size: 11px; color: var(--text-secondary); min-width: 28px; text-align: right; }
+
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    margin-top: 5px;
+  }
+  .badge-green { background: var(--success-bg); color: var(--success-text); }
+  .badge-red { background: var(--danger-bg); color: var(--danger-text); }
+  .badge-amber { background: var(--warn-bg); color: var(--warn-text); }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+
+  .compr-badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .compr-alta { background: var(--success-bg); color: var(--success-text); }
+  .compr-media { background: var(--warn-bg); color: var(--warn-text); }
+  .compr-baja { background: var(--danger-bg); color: var(--danger-text); }
+
+  .difficulty-dots { display: flex; gap: 3px; margin-top: 2px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+  .dot.on-green { background: #3b6d11; }
+  .dot.on-amber { background: #ba7517; }
+  .dot.on-red { background: #a32d2d; }
+
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 11px;
+    color: var(--text-tertiary);
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 0.5px solid var(--border);
+  }
+  .legend span { display: flex; align-items: center; gap: 4px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+  .note {
+    font-size: 12px;
+    color: var(--text-secondary);
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 10px 14px;
+    margin-top: 1.25rem;
+    line-height: 1.6;
+    border-left: 2.5px solid var(--info-border);
+  }
+
+  @media (max-width: 700px) {
+    th:nth-child(4), td:nth-child(4) { display: none; }
+  }
+  @media (max-width: 540px) {
+    th:nth-child(3), td:nth-child(3) { display: none; }
+    td { padding: 10px 10px; }
+    th { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Terminología de telecomunicaciones — Argentina</h1>
+    <p>Comparativa de uso popular, comprensión y dificultad en el mercado local · Claro, Movistar, Personal · 2024–2026</p>
+  </header>
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filter('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filter('alta', this)">Alta comprensión</button>
+    <button class="filter-btn" onclick="filter('baja', this)">Baja comprensión</button>
+    <button class="filter-btn" onclick="filter('dificil', this)">Alta dificultad</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th style="width:160px">Término</th>
+          <th style="width:130px">Uso popular</th>
+          <th style="width:100px">Comprensión</th>
+          <th style="width:110px">Dificultad</th>
+          <th>Notas del mercado argentino</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><span class="leg-dot" style="background:#3b6d11"></span> Baja dificultad</span>
+    <span><span class="leg-dot" style="background:#ba7517"></span> Dificultad media</span>
+    <span><span class="leg-dot" style="background:#a32d2d"></span> Alta dificultad</span>
+  </div>
+
+  <div class="note">
+    <strong>Fuente:</strong> Análisis basado en comunicaciones de Claro, Movistar y Personal Argentina, datos de ENACOM, y comportamiento del mercado local (2024–2026).
+  </div>
+</div>
+
+<script>
+const data = [
+  {
+    term: 'Chip', alt: '(también: SIM / tarjeta SIM)',
+    uso: 95, comprension: 'alta', comprension_pct: 95, dificultad: 1, dif_color: 'green',
+    badge: 'Dominante', badge_type: 'blue', cat: 'alta',
+    nota: 'Término nativo y masificado. En Argentina es la denominación por defecto para referirse a la tarjeta SIM física. Las propias operadoras lo adoptaron ("chip prepago", "cambio de chip"). Casi el 90% de los usuarios tiene una línea prepago, con lo cual el "chip" es parte del vocabulario cotidiano.'
+  },
+  {
+    term: 'Prepago', alt: '(también: prepaga / cargar saldo)',
+    uso: 90, comprension: 'alta', comprension_pct: 92, dificultad: 1, dif_color: 'green',
+    badge: 'Dominante', badge_type: 'blue', cat: 'alta',
+    nota: 'Altamente comprendido. ~90% de las líneas activas en Argentina son prepago, lo que hace que el concepto esté internalizado incluso en sectores con baja alfabetización digital. La acción de "recargar" refuerza la comprensión del modelo.'
+  },
+  {
+    term: 'Pospago', alt: '(también: abono / plan con factura)',
+    uso: 60, comprension: 'media', comprension_pct: 65, dificultad: 2, dif_color: 'amber',
+    badge: 'Parcial', badge_type: 'amber', cat: 'baja',
+    nota: 'El término "pospago" es técnico y menos intuitivo. En la práctica, los usuarios lo conocen más como "abono" o "plan con factura". Las operadoras usan ambas denominaciones indistintamente, lo que genera confusión. Hay superposición semántica con "contrato" o "plan mensual".'
+  },
+  {
+    term: 'Abono', alt: '(sinónimo popular de pospago)',
+    uso: 70, comprension: 'alta', comprension_pct: 85, dificultad: 1, dif_color: 'green',
+    badge: 'Coloquial', badge_type: 'green', cat: 'alta',
+    nota: 'Mucho más usado que "pospago" en el lenguaje cotidiano. Los usuarios dicen "tengo abono en Personal" en vez de "tengo plan pospago". Claro y Movistar también usan "abono" en sus comunicaciones comerciales, lo que lo consolida como sinónimo dominante.'
+  },
+  {
+    term: 'Activación', alt: '(también: dar de alta / activar línea)',
+    uso: 75, comprension: 'media', comprension_pct: 70, dificultad: 2, dif_color: 'amber',
+    badge: 'Confuso en digital', badge_type: 'amber', cat: 'baja',
+    nota: 'Se comprende bien en el contexto físico (ir al local, insertar chip). Pero en el entorno digital (eSIM, activación por QR, validación de identidad) el proceso genera fricción. El paso de "validación de identidad" vía link por SMS suele causar abandono. La palabra en sí es conocida, pero el proceso concreto no.'
+  },
+  {
+    term: 'eSIM', alt: '(también: chip virtual / SIM digital)',
+    uso: 20, comprension: 'baja', comprension_pct: 30, dificultad: 4, dif_color: 'red',
+    badge: 'Nicho', badge_type: 'red', cat: 'baja',
+    nota: 'Término de baja penetración en el público general. Solo usuarios tech-savvy lo entienden sin explicación. Las operadoras intentan simplificarlo ("chip virtual para usar sin chip físico") pero la barrera persiste: compatibilidad de equipos, proceso de QR, y necesidad de WiFi activo son puntos de abandono frecuentes. Prepago con eSIM solo disponible en sucursal.'
+  },
+  {
+    term: 'Portabilidad', alt: '(también: portabilidad numérica / pasarme de compañía)',
+    uso: 65, comprension: 'media', comprension_pct: 60, dificultad: 3, dif_color: 'amber',
+    badge: 'Conocido, mal usado', badge_type: 'amber', cat: 'baja',
+    nota: 'El concepto de "conservar el número al cambiar de empresa" es conocido, pero el proceso genera dudas: requisitos, plazos, chip nuevo, período de 30 días mínimo. Los usuarios tienden a confundir "portabilidad" con "cambio de plan" dentro de la misma operadora. Es un término técnico-legal que las telcos usan como gancho comercial.'
+  },
+  {
+    term: 'Plan', alt: '(también: paquete / combo)',
+    uso: 88, comprension: 'alta', comprension_pct: 90, dificultad: 1, dif_color: 'green',
+    badge: 'Universal', badge_type: 'green', cat: 'alta',
+    nota: 'Término paraguas muy comprendido. Se aplica tanto a prepago como pospago. Su polisemia ("plan de salud", "plan de ahorro") no genera confusión en contexto de telecomunicaciones. Las operadoras lo usan sin distinción de segmento etario o digital.'
+  },
+  {
+    term: 'Recarga / recargar', alt: '(también: cargar saldo)',
+    uso: 92, comprension: 'alta', comprension_pct: 96, dificultad: 1, dif_color: 'green',
+    badge: 'Dominante', badge_type: 'blue', cat: 'alta',
+    nota: 'Probablemente el término más comprendido del ecosistema. La acción de "recargar" tiene un comportamiento bien definido y se apoya en redes físicas densas (kioscos, locales). Disponible en todos los rangos etarios. La extensión digital (app, homebanking) se adoptó con fluidez por la base preexistente del concepto.'
+  },
+  {
+    term: 'EID / ICCID', alt: '(identificadores de SIM/eSIM)',
+    uso: 5, comprension: 'baja', comprension_pct: 8, dificultad: 5, dif_color: 'red',
+    badge: 'Técnico puro', badge_type: 'red', cat: 'baja',
+    nota: 'Prácticamente desconocidos fuera del ámbito técnico. Solo aparecen cuando hay un problema de activación o soporte. Movistar los expone en su sitio de eSIM con instrucciones (*#06#), pero generan confusión inmediata en usuarios no técnicos. Alta tasa de abandono cuando se solicitan estos datos.'
+  }
+];
+
+let current = 'todos';
+
+function filter(cat, btn) {
+  current = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('tbody');
+  const rows = data.filter(d => {
+    if (current === 'todos') return true;
+    if (current === 'alta') return d.cat === 'alta';
+    if (current === 'baja') return d.comprension === 'baja';
+    if (current === 'dificil') return d.dificultad >= 3;
+    return true;
+  });
+
+  tbody.innerHTML = rows.map(d => {
+    const dots = Array.from({length: 5}, (_, i) => {
+      const cls = i < d.dificultad ? `dot on-${d.dif_color}` : 'dot';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+
+    const comprClass = { alta: 'compr-alta', media: 'compr-media', baja: 'compr-baja' }[d.comprension];
+    const comprLabel = { alta: 'Alta', media: 'Media', baja: 'Baja' }[d.comprension];
+    const badgeClass = { blue: 'badge-blue', green: 'badge-green', amber: 'badge-amber', red: 'badge-red' }[d.badge_type];
+    const barColor = d.uso >= 80 ? '#1D9E75' : d.uso >= 50 ? '#BA7517' : '#A32D2D';
+
+    return `<tr>
+      <td>
+        <div class="term">${d.term}</div>
+        <div class="term-alt">${d.alt}</div>
+        <div><span class="badge ${badgeClass}">${d.badge}</span></div>
+      </td>
+      <td>
+        <div class="bar-wrap">
+          <div class="bar"><div class="bar-fill" style="width:${d.uso}%;background:${barColor}"></div></div>
+          <span class="bar-label">${d.uso}%</span>
+        </div>
+      </td>
+      <td><span class="compr-badge ${comprClass}">${comprLabel}</span></td>
+      <td><div class="difficulty-dots">${dots}</div></td>
+      <td>${d.nota}</td>
+    </tr>`;
+  }).join('');
+}
+
+renderTable();
+</script>
+</body>
+</html>
